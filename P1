@@ -1,0 +1,1314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ASWIN S | Thermal Engineering</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    overflow:hidden;
+    background:#020811;
+    font-family:Arial, Helvetica, sans-serif;
+    color:#d9f3ff;
+}
+
+/* =========================
+   BLUEPRINT BACKGROUND
+========================= */
+
+#scene{
+    position:fixed;
+    inset:0;
+}
+
+.blueprint{
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+
+    background-image:
+        linear-gradient(rgba(30,120,180,.08) 1px,transparent 1px),
+        linear-gradient(90deg,rgba(30,120,180,.08) 1px,transparent 1px);
+
+    background-size:50px 50px;
+
+    mask-image:linear-gradient(
+        to bottom,
+        black,
+        rgba(0,0,0,.3)
+    );
+}
+
+/* =========================
+   HEADER
+========================= */
+
+header{
+    position:fixed;
+    top:0;
+    left:0;
+    right:0;
+
+    height:75px;
+
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+
+    padding:0 5vw;
+
+    z-index:20;
+
+    border-bottom:1px solid rgba(0,160,255,.2);
+
+    background:rgba(2,8,17,.45);
+
+    backdrop-filter:blur(8px);
+}
+
+.logo{
+    letter-spacing:6px;
+    font-size:18px;
+    color:#62cfff;
+}
+
+nav{
+    display:flex;
+    gap:35px;
+}
+
+nav a{
+    color:#8eb8cc;
+    text-decoration:none;
+    font-size:12px;
+    letter-spacing:2px;
+
+    transition:.3s;
+}
+
+nav a:hover{
+    color:#fff;
+    text-shadow:0 0 12px #00aaff;
+}
+
+/* =========================
+   HERO TEXT
+========================= */
+
+.hero{
+    position:fixed;
+
+    left:6vw;
+    top:22vh;
+
+    z-index:10;
+
+    pointer-events:none;
+}
+
+.hero small{
+    letter-spacing:5px;
+    color:#48bdf5;
+}
+
+.hero h1{
+    margin-top:15px;
+
+    font-size:clamp(55px,8vw,120px);
+
+    letter-spacing:-4px;
+
+    line-height:.85;
+
+    color:#eaf8ff;
+
+    text-shadow:
+        0 0 20px rgba(0,160,255,.35);
+}
+
+.hero h1 span{
+    color:#159cff;
+}
+
+.hero p{
+    margin-top:25px;
+
+    width:400px;
+
+    color:#7da7ba;
+
+    font-size:14px;
+
+    line-height:1.8;
+
+    letter-spacing:1px;
+}
+
+.tags{
+    margin-top:25px;
+
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+}
+
+.tag{
+    border:1px solid rgba(0,170,255,.4);
+
+    padding:8px 12px;
+
+    color:#6ed0ff;
+
+    font-size:10px;
+
+    letter-spacing:2px;
+
+    background:rgba(0,100,180,.05);
+}
+
+/* =========================
+   CURRENT FOCUS
+========================= */
+
+.focus{
+
+    position:fixed;
+
+    right:5vw;
+    bottom:7vh;
+
+    width:300px;
+
+    padding:20px;
+
+    border:1px solid rgba(0,160,255,.35);
+
+    background:rgba(2,10,20,.55);
+
+    backdrop-filter:blur(10px);
+
+    z-index:15;
+}
+
+.focus h3{
+
+    font-size:11px;
+
+    letter-spacing:3px;
+
+    color:#54c9ff;
+
+    margin-bottom:12px;
+}
+
+.focus h2{
+
+    font-size:17px;
+
+    letter-spacing:1px;
+
+    color:white;
+
+}
+
+.focus p{
+
+    margin-top:10px;
+
+    color:#7097a9;
+
+    font-size:11px;
+
+    line-height:1.7;
+}
+
+/* =========================
+   HUD
+========================= */
+
+.hud{
+
+    position:fixed;
+
+    left:30px;
+    bottom:30px;
+
+    z-index:10;
+
+    color:#3daee8;
+
+    font-size:9px;
+
+    letter-spacing:2px;
+
+    line-height:2;
+}
+
+.hud span{
+    color:#87d9ff;
+}
+
+/* =========================
+   LOADING
+========================= */
+
+.loading{
+
+    position:fixed;
+
+    inset:0;
+
+    display:flex;
+
+    align-items:center;
+    justify-content:center;
+
+    background:#020811;
+
+    z-index:100;
+
+    transition:1s;
+}
+
+.loading.hidden{
+    opacity:0;
+    pointer-events:none;
+}
+
+.loader{
+
+    text-align:center;
+
+    color:#4dc5ff;
+
+    letter-spacing:4px;
+
+    font-size:12px;
+}
+
+.bar{
+
+    margin-top:15px;
+
+    width:220px;
+
+    height:2px;
+
+    background:#09243a;
+
+    overflow:hidden;
+}
+
+.bar div{
+
+    height:100%;
+
+    width:0;
+
+    background:#00aaff;
+
+    box-shadow:0 0 15px #00aaff;
+
+    animation:load 2s forwards;
+}
+
+@keyframes load{
+
+    to{
+        width:100%;
+    }
+
+}
+
+</style>
+</head>
+
+
+<body>
+
+
+<!-- =========================
+     LOADING
+========================= -->
+
+<div class="loading" id="loading">
+
+    <div class="loader">
+
+        ASWIN.S ORBIT
+
+        <div class="bar">
+            <div></div>
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =========================
+     THREE JS
+========================= -->
+
+<div id="scene"></div>
+
+<div class="blueprint"></div>
+
+
+<!-- =========================
+     HEADER
+========================= -->
+
+<header>
+
+    <div class="logo">
+        ASWIN.S ORBIT
+    </div>
+
+    <nav>
+
+        <a href="#">HOME</a>
+        <a href="#">ABOUT</a>
+        <a href="#">PROJECTS</a>
+        <a href="#">SKILLS</a>
+        <a href="#">RESEARCH</a>
+        <a href="#">CONTACT</a>
+
+    </nav>
+
+</header>
+
+
+<!-- =========================
+     HERO
+========================= -->
+
+<section class="hero">
+
+    <small>THERMAL ENGINEERING • CFD • RESEARCH</small>
+
+    <h1>
+        ASWIN<br>
+        <span>S</span>
+    </h1>
+
+    <p>
+        Mechanical Engineer exploring heat transfer,
+        computational fluid dynamics, thermal systems
+        and advanced engineering technologies.
+    </p>
+
+    <div class="tags">
+
+        <div class="tag">CFD</div>
+        <div class="tag">HEAT TRANSFER</div>
+        <div class="tag">ANSYS</div>
+        <div class="tag">SOLIDWORKS</div>
+        <div class="tag">THERMAL SYSTEMS</div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     CURRENT RESEARCH
+========================= -->
+
+<div class="focus">
+
+    <h3>CURRENT FOCUS</h3>
+
+    <h2>
+        MICROCHANNEL<br>
+        FLOW BOILING
+    </h2>
+
+    <p>
+        Experiments & Simulation
+        <br><br>
+        Heat Transfer Enhancement
+        <br>
+        Two-Phase Flow
+        <br>
+        CFD & Experimental Analysis
+    </p>
+
+</div>
+
+
+<!-- =========================
+     HUD
+========================= -->
+
+<div class="hud">
+
+    SYSTEM STATUS : <span>ONLINE</span><br>
+
+    THERMAL CORE : <span>ACTIVE</span><br>
+
+    CFD ENGINE : <span>READY</span><br>
+
+    ORBITAL SYSTEM : <span>STABLE</span>
+
+</div>
+
+
+<!-- =========================
+     THREE.JS
+========================= -->
+
+<script type="module">
+
+import * as THREE
+from
+"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js";
+
+
+/* =====================================
+   SCENE
+===================================== */
+
+const scene = new THREE.Scene();
+
+scene.background = new THREE.Color(0x020811);
+
+
+/* =====================================
+   CAMERA
+===================================== */
+
+const camera =
+new THREE.PerspectiveCamera(
+    55,
+    innerWidth / innerHeight,
+    0.1,
+    1000
+);
+
+camera.position.set(
+    0,
+    1.5,
+    15
+);
+
+
+/* =====================================
+   RENDERER
+===================================== */
+
+const renderer =
+new THREE.WebGLRenderer({
+    antialias:true,
+    alpha:true
+});
+
+renderer.setPixelRatio(
+    Math.min(devicePixelRatio,2)
+);
+
+renderer.setSize(
+    innerWidth,
+    innerHeight
+);
+
+renderer.outputColorSpace =
+THREE.SRGBColorSpace;
+
+document
+.getElementById("scene")
+.appendChild(renderer.domElement);
+
+
+/* =====================================
+   LIGHTING
+===================================== */
+
+const ambient =
+new THREE.AmbientLight(
+    0x397ca8,
+    2
+);
+
+scene.add(ambient);
+
+
+const blueLight =
+new THREE.PointLight(
+    0x009dff,
+    40,
+    30
+);
+
+blueLight.position.set(
+    0,
+    3,
+    4
+);
+
+scene.add(blueLight);
+
+
+/* =====================================
+   CENTRAL ENGINEER
+===================================== */
+
+const person =
+new THREE.Group();
+
+
+/* BODY */
+
+const body =
+new THREE.Mesh(
+
+    new THREE.CapsuleGeometry(
+        .45,
+        1.2,
+        8,
+        16
+    ),
+
+    new THREE.MeshStandardMaterial({
+        color:0x111a25,
+        metalness:.7,
+        roughness:.4
+    })
+
+);
+
+body.position.y=.7;
+
+person.add(body);
+
+
+/* HEAD */
+
+const head =
+new THREE.Mesh(
+
+    new THREE.SphereGeometry(
+        .35,
+        24,
+        24
+    ),
+
+    new THREE.MeshStandardMaterial({
+        color:0x9b765f
+    })
+
+);
+
+head.position.y=1.65;
+
+person.add(head);
+
+
+/* HAIR */
+
+const hair =
+new THREE.Mesh(
+
+    new THREE.SphereGeometry(
+        .37,
+        24,
+        24
+    ),
+
+    new THREE.MeshStandardMaterial({
+        color:0x08090b
+    })
+
+);
+
+hair.scale.y=.6;
+
+hair.position.set(
+    0,
+    1.88,
+    0
+);
+
+person.add(hair);
+
+
+/* CHAIR */
+
+const chair =
+new THREE.Mesh(
+
+    new THREE.BoxGeometry(
+        1.1,
+        1.5,
+        .45
+    ),
+
+    new THREE.MeshStandardMaterial({
+        color:0x07111c,
+        metalness:.8
+    })
+
+);
+
+chair.position.set(
+    0,
+    .5,
+    .35
+);
+
+person.add(chair);
+
+
+/* =====================================
+   DESK
+===================================== */
+
+const desk =
+new THREE.Mesh(
+
+    new THREE.BoxGeometry(
+        4,
+        .15,
+        1.5
+    ),
+
+    new THREE.MeshStandardMaterial({
+        color:0x09141e,
+        metalness:.7
+    })
+
+);
+
+desk.position.y=-.05;
+
+person.add(desk);
+
+
+/* =====================================
+   MONITORS
+===================================== */
+
+function monitor(x){
+
+    const screen =
+    new THREE.Mesh(
+
+        new THREE.BoxGeometry(
+            1.5,
+            .9,
+            .08
+        ),
+
+        new THREE.MeshBasicMaterial({
+            color:0x062338
+        })
+
+    );
+
+    screen.position.set(
+        x,
+        .75,
+        -.65
+    );
+
+    person.add(screen);
+
+
+    const stand =
+    new THREE.Mesh(
+
+        new THREE.BoxGeometry(
+            .08,
+            .6,
+            .08
+        ),
+
+        new THREE.MeshStandardMaterial({
+            color:0x182632
+        })
+
+    );
+
+    stand.position.set(
+        x,
+        .35,
+        -.65
+    );
+
+    person.add(stand);
+
+}
+
+monitor(-.9);
+monitor(.9);
+
+
+person.position.set(
+    0,
+    -1,
+    0
+);
+
+scene.add(person);
+
+
+/* =====================================
+   ORBIT SYSTEM
+===================================== */
+
+const orbitGroup =
+new THREE.Group();
+
+scene.add(orbitGroup);
+
+
+/* =====================================
+   ORBIT RING
+===================================== */
+
+function orbitRing(
+    radiusX,
+    radiusZ,
+    y,
+    rotationY
+){
+
+    const points=[];
+
+    for(
+        let i=0;
+        i<=128;
+        i++
+    ){
+
+        const a =
+        i / 128 *
+        Math.PI*2;
+
+        points.push(
+            new THREE.Vector3(
+                Math.cos(a)*radiusX,
+                y,
+                Math.sin(a)*radiusZ
+            )
+        );
+
+    }
+
+    const geometry =
+    new THREE.BufferGeometry()
+    .setFromPoints(points);
+
+    const material =
+    new THREE.LineBasicMaterial({
+        color:0x168bd0,
+        transparent:true,
+        opacity:.35
+    });
+
+    const line =
+    new THREE.Line(
+        geometry,
+        material
+    );
+
+    line.rotation.y=rotationY;
+
+    orbitGroup.add(line);
+
+}
+
+
+/* Three orbital planes */
+
+orbitRing(
+    6,
+    2.8,
+    1,
+    -.2
+);
+
+orbitRing(
+    5,
+    2.2,
+    0,
+    .8
+);
+
+orbitRing(
+    4,
+    1.7,
+    -.7,
+    -.8
+);
+
+
+/* =====================================
+   HEAT SINK
+===================================== */
+
+const heatSink =
+new THREE.Group();
+
+
+const base =
+new THREE.Mesh(
+
+    new THREE.BoxGeometry(
+        1.5,
+        .25,
+        1.2
+    ),
+
+    new THREE.MeshStandardMaterial({
+        color:0x8ea6b5,
+        metalness:.9,
+        roughness:.25
+    })
+
+);
+
+heatSink.add(base);
+
+
+for(
+    let i=-5;
+    i<=5;
+    i++
+){
+
+    const fin =
+    new THREE.Mesh(
+
+        new THREE.BoxGeometry(
+            .08,
+            .9,
+            1
+        ),
+
+        new THREE.MeshStandardMaterial({
+            color:0x56798c,
+            metalness:.8
+        })
+
+    );
+
+    fin.position.x =
+    i*.13;
+
+    fin.position.y=.55;
+
+    heatSink.add(fin);
+
+}
+
+
+heatSink.position.set(
+    -5,
+    1.5,
+    0
+);
+
+orbitGroup.add(heatSink);
+
+
+/* =====================================
+   GAS TURBINE
+===================================== */
+
+const turbine =
+new THREE.Group();
+
+
+const turbineBody =
+new THREE.Mesh(
+
+    new THREE.CylinderGeometry(
+        .65,
+        .65,
+        2.5,
+        32
+    ),
+
+    new THREE.MeshStandardMaterial({
+        color:0x344b5c,
+        metalness:1,
+        roughness:.25
+    })
+
+);
+
+turbineBody.rotation.z=
+Math.PI/2;
+
+turbine.add(turbineBody);
+
+
+/* TURBINE BLADES */
+
+const blades =
+new THREE.Group();
+
+for(
+    let i=0;
+    i<12;
+    i++
+){
+
+    const blade =
+    new THREE.Mesh(
+
+        new THREE.BoxGeometry(
+            .08,
+            .75,
+            .18
+        ),
+
+        new THREE.MeshStandardMaterial({
+            color:0x5e9fbe,
+            metalness:.8
+        })
+
+    );
+
+    blade.position.x=.65;
+
+    blade.rotation.z=
+    i*Math.PI/6;
+
+    blades.add(blade);
+
+}
+
+turbine.add(blades);
+
+
+turbine.position.set(
+    4.7,
+    2,
+    0
+);
+
+orbitGroup.add(turbine);
+
+
+/* =====================================
+   TEC COOLER
+===================================== */
+
+const tec =
+new THREE.Group();
+
+
+const cooler =
+new THREE.Mesh(
+
+    new THREE.BoxGeometry(
+        1.4,
+        .35,
+        1.2
+    ),
+
+    new THREE.MeshStandardMaterial({
+        color:0xb9d4e2,
+        metalness:.8
+    })
+
+);
+
+tec.add(cooler);
+
+
+/* COOLING FINS */
+
+for(
+    let i=-4;
+    i<=4;
+    i++
+){
+
+    const fin =
+    new THREE.Mesh(
+
+        new THREE.BoxGeometry(
+            .1,
+            .7,
+            1
+        ),
+
+        new THREE.MeshStandardMaterial({
+            color:0x4b8aa7
+        })
+
+    );
+
+    fin.position.x=
+    i*.15;
+
+    fin.position.y=.5;
+
+    tec.add(fin);
+
+}
+
+
+tec.position.set(
+    4,
+    -1.5,
+    0
+);
+
+orbitGroup.add(tec);
+
+
+/* =====================================
+   PARTICLES
+===================================== */
+
+const particleGeometry =
+new THREE.BufferGeometry();
+
+const particleCount=600;
+
+const positions =
+new Float32Array(
+    particleCount*3
+);
+
+for(
+    let i=0;
+    i<particleCount;
+    i++
+){
+
+    positions[i*3] =
+    (Math.random()-.5)*25;
+
+    positions[i*3+1] =
+    (Math.random()-.5)*15;
+
+    positions[i*3+2] =
+    (Math.random()-.5)*15;
+
+}
+
+particleGeometry.setAttribute(
+    "position",
+    new THREE.BufferAttribute(
+        positions,
+        3
+    )
+);
+
+const particleMaterial =
+new THREE.PointsMaterial({
+
+    color:0x168bd0,
+
+    size:.025,
+
+    transparent:true,
+
+    opacity:.7
+
+});
+
+const particles =
+new THREE.Points(
+    particleGeometry,
+    particleMaterial
+);
+
+scene.add(particles);
+
+
+/* =====================================
+   MOUSE MOVEMENT
+===================================== */
+
+let mouseX=0;
+let mouseY=0;
+
+window.addEventListener(
+    "mousemove",
+    e=>{
+
+        mouseX =
+        (e.clientX/
+        innerWidth-.5);
+
+        mouseY =
+        (e.clientY/
+        innerHeight-.5);
+
+    }
+);
+
+
+/* =====================================
+   ANIMATION
+===================================== */
+
+const clock =
+new THREE.Clock();
+
+
+function animate(){
+
+    requestAnimationFrame(
+        animate
+    );
+
+    const t =
+    clock.getElapsedTime();
+
+
+    /* Orbit objects */
+
+    heatSink.position.x =
+    Math.cos(t*.35)*5.5;
+
+    heatSink.position.z =
+    Math.sin(t*.35)*2.7;
+
+    heatSink.position.y =
+    1.2 +
+    Math.sin(t*.7)*.4;
+
+
+    turbine.position.x =
+    Math.cos(t*.28+2)*5.2;
+
+    turbine.position.z =
+    Math.sin(t*.28+2)*2.5;
+
+    turbine.position.y =
+    1.7+
+    Math.sin(t*.5)*.5;
+
+
+    tec.position.x =
+    Math.cos(t*.4+4)*4.2;
+
+    tec.position.z =
+    Math.sin(t*.4+4)*2;
+
+    tec.position.y =
+    -1+
+    Math.sin(t*.8)*.35;
+
+
+    /* Turbine rotation */
+
+    blades.rotation.x =
+    t*8;
+
+
+    /* Heat sink rotation */
+
+    heatSink.rotation.y =
+    t*.5;
+
+
+    /* TEC rotation */
+
+    tec.rotation.y =
+    -t*.4;
+
+
+    /* Particles */
+
+    particles.rotation.y =
+    t*.015;
+
+
+    /* Person breathing */
+
+    person.position.y =
+    -1+
+    Math.sin(t*1.5)*.03;
+
+
+    /* Camera mouse interaction */
+
+    camera.position.x +=
+    (
+        mouseX*2 -
+        camera.position.x
+    )*.025;
+
+    camera.position.y +=
+    (
+        1.5 -
+        mouseY*1.5 -
+        camera.position.y
+    )*.025;
+
+
+    camera.lookAt(
+        0,
+        .2,
+        0
+    );
+
+
+    renderer.render(
+        scene,
+        camera
+    );
+
+}
+
+
+animate();
+
+
+/* =====================================
+   RESIZE
+===================================== */
+
+window.addEventListener(
+    "resize",
+    ()=>{
+
+        camera.aspect =
+        innerWidth/
+        innerHeight;
+
+        camera.updateProjectionMatrix();
+
+        renderer.setSize(
+            innerWidth,
+            innerHeight
+        );
+
+    }
+);
+
+
+/* =====================================
+   LOADING SCREEN
+===================================== */
+
+setTimeout(
+    ()=>{
+        document
+        .getElementById("loading")
+        .classList.add("hidden");
+    },
+    2200
+);
+
+</script>
+
+</body>
+</html>
